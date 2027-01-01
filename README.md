@@ -150,6 +150,8 @@ Every time you open a website or use an app, your phone must translate the "doma
 3. Tap **Start DNS Service** — "Running" in the app bar means it's active.
 4. The **Logs** tab shows the last 100 queries; **About** shows version and the privacy policy.
 
+> **Security warning:** GitHub release APKs are signed with this repository's public, untrusted test key. Anyone can use that key to create an APK that Android accepts as an update to a GitHub build. Only download DNSSwitch APKs from the [official GitHub Releases](https://github.com/nam348tnh3gp/DNSSwitch/releases) page; do not install builds from third-party mirrors, messaging apps, or other accounts. This is a test signing key, not an official developer key.
+
 > Not sure what to enter? The app ships with presets for common public resolvers — one tap and you're done. See "Technical Reference" below for the txt bulk-import format.
 
 ---
@@ -329,7 +331,7 @@ DNSSwitch supports configuring an RFC 9230-compatible Oblivious DNS-over-HTTPS (
 
 - Push to `main`/`master`/`develop`/`feat/**`, open a matching PR, or manually run **Build APK**. CI builds the ODoH AAR, checks `app.js`, runs Android unit tests and uploads a debug APK artifact.
 - Push a tag such as `v26.10.3` to run **Release**, or start that workflow manually with a version such as `26.10.3`.
-- Release APK signing is optional. Add repository Actions secrets `SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, and `SIGNING_KEY_PASSWORD` to sign the release APK. Without them, the release APK is unsigned; the debug APK remains debug-signed.
+- Release APKs are signed with the public, untrusted test key at [`app/testkey_untrusted.jks`](app/testkey_untrusted.jks). The certificate is [`app/testkey_untrusted.cer`](app/testkey_untrusted.cer), SHA-256 fingerprint: `4C:7C:FF:06:33:9F:31:25:9F:63:0B:7B:C5:9E:2D:C4:AD:EC:34:3A:5B:08:D8:E5:42:14:6D:2E:B6:78:2F:4E`. This key is intentionally public for test builds; anyone can sign installable updates with it. Only trust APKs downloaded from the official GitHub Releases page.
 - Release assets include APKs and `SHA256SUMS.txt`.
 
 Local builds require Go 1.26.x, Android SDK Platform 34 / Build-Tools 34.0.0 and NDK 26.1.10909125. Run the Go bridge steps shown above before invoking Gradle; the generated `app/libs/odohclient.aar` is required for compiling the Android app.

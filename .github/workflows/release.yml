@@ -72,26 +72,6 @@ jobs:
           mkdir -p ../app/libs
           gomobile bind -target=android -androidapi 24 -o ../app/libs/odohclient.aar .
 
-      - name: Configure signing (optional)
-        env:
-          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_B64" ]; then
-            echo "Signing secrets not configured; release APK will be unsigned."
-            exit 0
-          fi
-          mkdir -p "$RUNNER_TEMP/keystore"
-          echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/keystore/release.jks"
-          {
-            echo "storeFile=$RUNNER_TEMP/keystore/release.jks"
-            echo "storePassword=$STORE_PASSWORD"
-            echo "keyAlias=$KEY_ALIAS"
-            echo "keyPassword=$KEY_PASSWORD"
-          } > keystore.properties
-
       - name: Set release version
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -106,6 +86,14 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew testDebugUnitTest assembleDebug assembleRelease --no-daemon --stacktrace
+
+      - name: Verify release APK signing
+        run: |
+          set -o pipefail
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -f "$APK"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/apksigner.txt"
+          grep -Fq "Signer #1 certificate SHA-256 digest: 4c7cff06339f31259f630b7bc59e2dc4adec343a5b08d8e542146d2eb6782f4e" "$RUNNER_TEMP/apksigner.txt"
 
       - name: Collect APKs and checksums
         env:
