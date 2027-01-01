@@ -10,7 +10,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.dnsswitch"
+        applicationId = "com.tgfn.dnsswitch"
         minSdk = 24
         targetSdk = 34
         versionCode = 261003
