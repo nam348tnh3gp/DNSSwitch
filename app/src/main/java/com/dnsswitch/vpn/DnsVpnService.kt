@@ -13,6 +13,7 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.dnsswitch.MainActivity
+import com.dnsswitch.UiLanguage
 import com.dnsswitch.R
 import com.dnsswitch.config.ConfigManager
 import com.dnsswitch.config.PresetManager
@@ -46,6 +47,7 @@ class DnsVpnService : VpnService() {
     companion object {
         const val ACTION_START = "com.dnsswitch.action.START"
         const val ACTION_STOP = "com.dnsswitch.action.STOP"
+        const val ACTION_LANGUAGE_CHANGED = "com.dnsswitch.action.LANGUAGE_CHANGED"
 
         /**
          * 虚拟网卡地址 / 虚拟 DNS 服务器地址（仅本机内部使用）。
@@ -224,6 +226,7 @@ class DnsVpnService : VpnService() {
                 DnsStats.system("收到启动指令")
                 startVpn()
             }
+            ACTION_LANGUAGE_CHANGED -> if (isRunning) startForegroundInternal()
             ACTION_STOP -> stopVpn()
             else -> {
                 // 系统按 START_STICKY 重启服务时 intent 为 null：仅在仍持有授权时自动恢复
@@ -303,7 +306,7 @@ class DnsVpnService : VpnService() {
             nm.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL_ID,
-                    getString(R.string.vpn_notification_title),
+                    UiLanguage.getString(this, R.string.vpn_notification_title),
                     NotificationManager.IMPORTANCE_LOW
                 )
             )
@@ -320,12 +323,16 @@ class DnsVpnService : VpnService() {
         )
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(getString(R.string.vpn_notification_title))
-            .setContentText(getString(R.string.vpn_notification_text))
+            .setContentTitle(UiLanguage.getString(this, R.string.vpn_notification_title))
+            .setContentText(UiLanguage.getString(this, R.string.vpn_notification_text))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(openIntent)
-            .addAction(R.drawable.ic_notification, getString(R.string.vpn_notification_stop), stopIntent)
+            .addAction(
+                R.drawable.ic_notification,
+                UiLanguage.getString(this, R.string.vpn_notification_stop),
+                stopIntent
+            )
             .build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             // Android 14+ 必须显式指定前台服务类型（清单中声明为 specialUse）

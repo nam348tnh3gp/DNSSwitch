@@ -89,9 +89,13 @@ class MainActivity : Activity() {
                         addCategory(Intent.CATEGORY_OPENABLE)
                     }
                 return try {
+                        val chooserTitle = UiLanguage.getString(
+                            this@MainActivity,
+                            R.string.preset_file_chooser
+                        )
                     @Suppress("DEPRECATION")
                     startActivityForResult(
-                        Intent.createChooser(intent, "选择 DNS 列表文件"),
+                            Intent.createChooser(intent, chooserTitle),
                         REQ_FILE_CHOOSER
                     )
                     true

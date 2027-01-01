@@ -6,6 +6,7 @@ import android.net.VpnService
 import android.provider.Settings
 import android.webkit.JavascriptInterface
 import com.dnsswitch.MainActivity
+import com.dnsswitch.UiLanguage
 import com.dnsswitch.config.ConfigManager
 import com.dnsswitch.config.DnsPreset
 import com.dnsswitch.config.PresetManager
@@ -20,6 +21,17 @@ import org.json.JSONObject
  * JS 通过 window.NativeBridge.xxx() 调用，方法全部返回字符串（结构化数据为 JSON）。
  */
 class WebAppInterface(private val activity: MainActivity) {
+
+    @JavascriptInterface
+    fun setLanguage(language: String) {
+        UiLanguage.save(activity, language)
+        if (DnsVpnService.isRunning) {
+            activity.startService(
+                Intent(activity, DnsVpnService::class.java)
+                    .setAction(DnsVpnService.ACTION_LANGUAGE_CHANGED)
+            )
+        }
+    }
 
     @JavascriptInterface
     fun getConfig(): String = ConfigManager.toJson().toString()

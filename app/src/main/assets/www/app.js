@@ -105,7 +105,6 @@
     '以后再说':['Later','Để sau'],
     '下载更新':['Download update','Tải bản cập nhật'],
     '预览模式：配置不会保存':['Preview mode: settings are not saved','Chế độ xem trước: cấu hình không được lưu'],
-    '预览模式不可用':['Unavailable in preview mode','Không khả dụng ở chế độ xem trước'],
     '请先启用对应通道':['Enable this channel first','Vui lòng bật kênh này trước'],
     '已填入 ': ['Filled in: ', 'Đã điền: '],
     '已应用预设「': ['Applied preset "', 'Đã áp dụng cấu hình mẫu "'],
@@ -123,7 +122,128 @@
     ' · 下载源：':[' · Source: ',' · Nguồn tải: '],
     '（本次发布未提供更新说明）':['(No release notes provided)','(Không có ghi chú phát hành)'],
     '预览模式不支持下载':['Downloads are unavailable in preview mode','Không thể tải ở chế độ xem trước'],
-    '已开始下载，完成后会提示安装':['Download started. You will be prompted to install when complete.','Đã bắt đầu tải. Bạn sẽ được nhắc cài đặt khi hoàn tất.']
+    '已开始下载，完成后会提示安装':['Download started. You will be prompted to install when complete.','Đã bắt đầu tải. Bạn sẽ được nhắc cài đặt khi hoàn tất.'],
+    '未运行':['Not running','Chưa chạy'],
+    '预览模式不可用':['Unavailable in preview mode','Không khả dụng ở chế độ xem trước'],
+    '预览模式不支持导入':['Import is unavailable in preview mode','Không thể nhập ở chế độ xem trước'],
+    '预览模式不支持选择文件，请用下方粘贴导入':['File selection is unavailable in preview mode. Paste the list below instead.','Không thể chọn tệp ở chế độ xem trước. Hãy dán danh sách bên dưới.'],
+    '预览模式：请在 Android 应用内启动':['Preview mode: start the service in the Android app','Chế độ xem trước: hãy khởi động dịch vụ trong ứng dụng Android'],
+    '预览模式：下载源不会保存':['Preview mode: download source will not be saved','Chế độ xem trước: nguồn tải xuống sẽ không được lưu'],
+    '正在停止 DNS 服务…':['Stopping DNS service…','Đang dừng dịch vụ DNS…'],
+    '服务已在运行':['Service is already running','Dịch vụ đang chạy'],
+    '正在启动…':['Starting…','Đang khởi động…'],
+    '启动失败，请重试':['Failed to start. Please try again.','Khởi động thất bại. Vui lòng thử lại.'],
+    '运行中':['Running','Đang chạy'],
+    '启动失败':['Start failed','Khởi động thất bại'],
+    '停止 DNS 服务':['Stop DNS service','Dừng dịch vụ DNS'],
+    '服务运行中':['Service running','Dịch vụ đang chạy'],
+    '生效通道：':['Active channels: ','Kênh đang hoạt động: '],
+    '失败':['Failures','Lỗi'],
+    ' · 均 ':[' · avg. ',' · TB '],
+    'DNS 服务已启动':['DNS service started','Dịch vụ DNS đã khởi động'],
+    '未获得 VPN 授权，服务未启动':['VPN permission was not granted; service not started','Chưa cấp quyền VPN; dịch vụ chưa khởi động'],
+    'DNS 服务已停止':['DNS service stopped','Dịch vụ DNS đã dừng'],
+    '最近 ':['Recent ','Gần đây '],
+    ' 条查询':[' queries',' truy vấn'],
+    '系统':['System','Hệ thống'],
+    '全部通道失败':['All channels failed','Tất cả kênh đều thất bại'],
+    '日志已清空':['Logs cleared','Đã xóa nhật ký'],
+    '已清空（预览）':['Cleared (preview)','Đã xóa (xem trước)'],
+    '测试失败：无法调用':['Test failed: could not invoke test','Kiểm tra thất bại: không thể thực hiện'],
+    ' 测试通过：':[' test passed: ',' kiểm tra thành công: '],
+    ' 可达，但':[' reachable, but ',' có thể truy cập, nhưng '],
+    '无有效应答':['no valid response','không có phản hồi hợp lệ'],
+    ' 测试失败：':[' test failed: ',' kiểm tra thất bại: '],
+    '未知错误':['Unknown error','Lỗi không xác định'],
+    '自动（按地区）':['Auto (by region)','Tự động (theo khu vực)'],
+    '下载源：':['Download source: ','Nguồn tải xuống: '],
+    '（可查看「':[' (see the "',' (xem trang "'],
+    '」页）':['" page)','")'],
+    '服务器返回 RCODE=':['Server returned RCODE=','Máy chủ trả về RCODE='],
+    '导入完成':['Import complete','Đã nhập xong'],
+    '内容为空':['Content is empty','Nội dung trống'],
+    '导入失败':['Import failed','Nhập thất bại'],
+    '保存失败':['Save failed','Lưu thất bại'],
+    '已保存（预览模式）':['Saved (preview mode)','Đã lưu (chế độ xem trước)'],
+    '已存为预设「':['Saved as preset "','Đã lưu thành cấu hình mẫu "'],
+    '已删除（预览模式）':['Deleted (preview mode)','Đã xóa (chế độ xem trước)'],
+    '已删除「':['Deleted "','Đã xóa "'],
+    '删除失败':['Delete failed','Xóa thất bại'],
+    '已选择文件，读取中…':['File selected; reading…','Đã chọn tệp; đang đọc…'],
+    '未识别到有效条目':['No valid entries found','Không tìm thấy mục hợp lệ'],
+    '新增 ':['Added ','Đã thêm '],
+    ' 条':[' entries',' mục'],
+    '，合并 ':['; merged ','; đã gộp '],
+    '，忽略 ':['; ignored ','; đã bỏ qua '],
+    '，例如：':[', e.g. ', ', ví dụ: '],
+    'Target URL 无效':['Invalid Target URL','URL Target không hợp lệ'],
+    'Proxy URL 无效':['Invalid Proxy URL','URL Proxy không hợp lệ'],
+    'DNS 服务器地址':['DNS server address','địa chỉ máy chủ DNS'],
+    '预览模式':['Preview mode','Chế độ xem trước'],
+    '运行失败':['Runtime failure','Lỗi hoạt động'],
+    '应用':['Use','Dùng'],
+    '删除':['Delete','Xóa'],
+    '在上方通道卡片点「＋ 存为预设」，或导入 txt 文件':['Tap “＋ Save preset” on a channel card above, or import a TXT file','Chạm “＋ Lưu cấu hình mẫu” trên thẻ kênh bên trên hoặc nhập tệp TXT'],
+    '每行一条：':['One entry per line: ','Mỗi dòng một mục: '],
+    '地址 空格 名字 空格 分类':['address space name space type','địa chỉ dấu cách tên dấu cách loại'],
+    '例：':['Example: ','Ví dụ: '],
+    '分类写在行末，dns / doh / dot 均可，':['Put dns / doh / dot at the end of each line; ','Đặt dns / doh / dot ở cuối dòng; '],
+    '不区分大小写':['case-insensitive','không phân biệt chữ hoa/thường'],
+    'Language / Ngôn ngữ / 语言':['Language / Ngôn ngữ / 语言','Language / Ngôn ngữ / 语言'],
+    '收到启动指令':['Start command received','Đã nhận lệnh khởi động'],
+    '服务被系统终止后自动恢复（第 ':['Service restarted by the system (attempt ','Dịch vụ được hệ thống khởi động lại (lần thử '],
+    ' 次）':[')',' )'],
+    '前台服务已就绪':['Foreground service is ready','Dịch vụ nền trước đã sẵn sàng'],
+    'VPN 接口已建立，开始接管 DNS（':['VPN interface established; handling DNS (','Đã thiết lập giao diện VPN; bắt đầu xử lý DNS ('],
+    ' → ':[' → ',' → '],
+    '读隧道失败：':['Tunnel read failed: ','Đọc đường hầm thất bại: '],
+    '（自动重试中）':[' (retrying automatically)',' (đang tự thử lại)'],
+    '读隧道连续失败（已重试 ':['Tunnel read failed repeatedly (attempted ','Đọc đường hầm thất bại liên tiếp (đã thử '],
+    ' 次）：':[' times): ',' lần): '],
+    '前台服务启动失败：':['Foreground service failed to start: ','Dịch vụ nền trước khởi động thất bại: '],
+    '建立 VPN 接口异常：':['VPN interface error: ','Lỗi giao diện VPN: '],
+    '建立 VPN 接口失败：授权可能已被撤销，或设备上已有其他 VPN 正在运行':['Could not establish VPN interface: permission may have been revoked or another VPN may be active','Không thể thiết lập giao diện VPN: quyền có thể đã bị thu hồi hoặc VPN khác đang hoạt động'],
+    'VPN 接口已建立，开始接管 DNS':['VPN interface established; handling DNS','Đã thiết lập giao diện VPN; bắt đầu xử lý DNS'],
+    '读隧道失败':['Tunnel read failed','Đọc đường hầm thất bại'],
+    '隧道读循环退出：':['Tunnel read loop exited: ','Vòng đọc đường hầm đã thoát: '],
+    '隧道写入失败：':['Tunnel write failed: ','Ghi đường hầm thất bại: '],
+    '读隧道连续失败':['Repeated tunnel read failures','Đọc đường hầm thất bại liên tiếp'],
+    '系统撤销了 VPN：可能有其他 VPN 接管，或授权被系统/用户收回':['VPN was revoked by the system; another VPN may have taken over or permission was withdrawn','Hệ thống đã thu hồi VPN; VPN khác có thể đã tiếp quản hoặc quyền đã bị thu hồi'],
+    '未获得 VPN 授权':['VPN permission was not granted','Chưa được cấp quyền VPN'],
+    '无法启动前台服务：':['Could not start foreground service: ','Không thể khởi động dịch vụ nền trước: '],
+    '没有取得有效测量样本':['No valid measurement samples','Không có mẫu đo hợp lệ'],
+    '加密查询失败：':['Encrypted query failed: ','Truy vấn mã hóa thất bại: '],
+    '加密后的消息为空':['Encrypted message is empty','Thông điệp đã mã hóa bị trống'],
+    '连接 Proxy 失败：':['Could not connect to Proxy: ','Không thể kết nối Proxy: '],
+    '解密响应失败：':['Could not decrypt response: ','Không thể giải mã phản hồi: '],
+    '解密后的 DNS 报文无效':['Decrypted DNS message is invalid','Thông điệp DNS đã giải mã không hợp lệ'],
+    'Target URL 无效（必须是 https:// 开头）':['Invalid Target URL (must start with https://)','URL Target không hợp lệ (phải bắt đầu bằng https://)'],
+    '获取 Target 配置失败：':['Could not fetch Target configuration: ','Không thể tải cấu hình Target: '],
+    '解析 Target 配置失败：':['Could not parse Target configuration: ','Không thể phân tích cấu hình Target: '],
+    'Target 配置为空':['Target configuration is empty','Cấu hình Target trống'],
+    'Target 拒绝了密钥：':['Target rejected the key: ','Target đã từ chối khóa: '],
+    '已尝试 Target 公布的全部 ':['All published Target keys were tried (','Đã thử tất cả khóa Target đã công bố ('],
+    ' 个密钥并刷新配置，仍被拒绝）':[' keys and refreshed the configuration, but the request was still rejected)',' khóa và làm mới cấu hình nhưng yêu cầu vẫn bị từ chối)'],
+    'Proxy 返回空响应（可能是 Target 拒绝了密钥）':['Proxy returned an empty response (the Target may have rejected the key)','Proxy trả về phản hồi trống (Target có thể đã từ chối khóa)'],
+    'Proxy 返回 ':['Proxy returned ','Proxy trả về '],
+    '未知通道':['Unknown channel','Kênh không xác định'],
+    'bootstrap 解析失败：':['Bootstrap resolution failed: ','Phân giải bootstrap thất bại: '],
+    '配置校验失败':['Configuration validation failed','Xác thực cấu hình thất bại'],
+    '预设内容无效':['Invalid preset data','Dữ liệu cấu hình mẫu không hợp lệ'],
+    '保存失败：':['Save failed: ','Lưu thất bại: '],
+    '导入失败：':['Import failed: ','Nhập thất bại: '],
+    '启动失败：':['Start failed: ','Khởi động thất bại: '],
+    '建立 VPN 接口失败':['Could not establish VPN interface','Không thể thiết lập giao diện VPN'],
+    'DNSSwitch 通过系统 VPN 接口接管 DNS 查询：所有 DNS 请求会进入应用，按你配置的通道（传统 DNS / DoH / DoT）解析后再返回。':['DNSSwitch uses the system VPN interface to handle DNS queries. DNS requests enter the app, are resolved through your configured channels (traditional DNS / DoH / DoT), and are returned.','DNSSwitch dùng giao diện VPN của hệ thống để xử lý truy vấn DNS. Truy vấn DNS đi vào ứng dụng, được phân giải qua các kênh bạn cấu hình (DNS truyền thống / DoH / DoT), rồi được trả về.'],
+    '本应用':['This app','Ứng dụng này'],
+    '不会':['does not','không'],
+    '转发你的其他网络流量，':['forward your other network traffic, ','chuyển tiếp lưu lượng mạng khác của bạn, '],
+    '收集任何 DNS 数据，':['collect any DNS data, ','thu thập dữ liệu DNS nào, '],
+    '不含任何广告':['contains no ads','không có quảng cáo'],
+    '。被其他设备信任的本地网络（如公司内网）解析可能受影响，可随时在系统设置中断开。':['. DNS resolution on trusted local networks (such as a company intranet) may be affected. You can disconnect at any time in system settings.','. Việc phân giải DNS trên mạng cục bộ đáng tin cậy (như mạng nội bộ công ty) có thể bị ảnh hưởng. Bạn có thể ngắt kết nối bất cứ lúc nào trong cài đặt hệ thống.'],
+    '把常用的 DNS / DoH / DoT / ODoH 服务器存成预设，随时一键切换。也可从 txt 文件批量导入。':['Save frequently used DNS / DoH / DoT / ODoH servers as presets for one-tap switching, or import them from a TXT file.','Lưu máy chủ DNS / DoH / DoT / ODoH thường dùng thành cấu hình mẫu để chuyển nhanh, hoặc nhập hàng loạt từ tệp TXT.'],
+    '；同分类同名字的 IPv4 与 IPv6 会自动合并成一条。':['; IPv4 and IPv6 entries with the same type and name are merged automatically.','; các mục IPv4 và IPv6 cùng loại và tên sẽ tự động được gộp thành một.'],
+    '预设':['Preset','Cấu hình mẫu'],
   };
   /* Reverse lookup is precomputed once; never scan the full dictionary per text node. */
   var reverseTranslations = Object.create(null);
@@ -134,13 +254,57 @@
     });
   });
 
+  var translationAliases = [];
+  Object.keys(translations).forEach(function (key) {
+    [key].concat(translations[key]).forEach(function (value) {
+      if (value) translationAliases.push({ value: value, key: key });
+    });
+  });
+  translationAliases.sort(function (a, b) { return b.value.length - a.value.length; });
+  var translationMatcher = new RegExp(translationAliases.map(function (entry) {
+    return entry.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }).join('|'), 'g');
+
   function translateText(text, target) {
     var trimmed = text.trim();
     if (!trimmed) return text;
     var key = reverseTranslations[trimmed];
-    if (!key) return text;
-    var translated = target === 'zh' ? key : translations[key][target === 'en' ? 0 : 1];
-    return translated === undefined ? text : text.replace(trimmed, translated);
+    if (key) {
+      var exact = target === 'zh' ? key : translations[key][target === 'en' ? 0 : 1];
+      if (exact !== undefined) return text.replace(trimmed, exact);
+    }
+    return text.replace(translationMatcher, function (match) {
+      var alias = reverseTranslations[match];
+      return target === 'zh' ? alias : translations[alias][target === 'en' ? 0 : 1];
+    });
+  }
+
+  function localizeNode(node) {
+    if (isNoTranslate(node)) return;
+    if (node.nodeType === Node.TEXT_NODE) {
+      var localized = translateText(node.nodeValue, language);
+      if (localized !== node.nodeValue) node.nodeValue = localized;
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (/^(SCRIPT|STYLE|CODE|TEXTAREA)$/i.test(node.tagName)) return;
+    ['placeholder', 'aria-label', 'title'].forEach(function (attr) {
+      if (!node.hasAttribute(attr)) return;
+      var localized = translateText(node.getAttribute(attr), language);
+      if (localized !== node.getAttribute(attr)) node.setAttribute(attr, localized);
+    });
+    var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    var textNode;
+    while ((textNode = walker.nextNode())) localizeNode(textNode);
+  }
+
+  function isNoTranslate(node) {
+    var element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    while (element) {
+      if (element.hasAttribute('data-no-translate')) return true;
+      element = element.parentElement;
+    }
+    return false;
   }
 
   function applyLanguage(target) {
@@ -149,6 +313,7 @@
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     var node;
     while ((node = walker.nextNode())) {
+      if (isNoTranslate(node)) continue;
       if (node.parentElement && /^(SCRIPT|STYLE|CODE|TEXTAREA)$/i.test(node.parentElement.tagName)) continue;
       var translated = translateText(node.nodeValue, target);
       if (translated !== node.nodeValue) node.nodeValue = translated;
@@ -166,16 +331,30 @@
       toggle.textContent = target === 'zh' ? 'English' : target === 'en' ? 'Tiếng Việt' : '中文';
       toggle.title = 'Language / Ngôn ngữ / 语言';
     }
+    if (window.NativeBridge && window.NativeBridge.setLanguage) {
+      window.NativeBridge.setLanguage(target);
+    }
   }
 
   function initLanguage() {
-    /* Start in Chinese to guarantee the app boots even if saved language data is stale. */
-    language = 'zh';
+    var saved = '';
+    try { saved = localStorage.getItem('dnsswitch-language') || ''; } catch (e) {}
+    applyLanguage(LANGS.indexOf(saved) >= 0 ? saved : 'zh');
+    if (window.MutationObserver) {
+      new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          if (record.type === 'characterData') localizeNode(record.target);
+          record.addedNodes && Array.prototype.forEach.call(record.addedNodes, localizeNode);
+        });
+      }).observe(document.body, { childList: true, characterData: true, subtree: true });
+    }
     var toggle = $('lang-toggle');
     if (toggle) toggle.addEventListener('click', function () {
       var next = LANGS[(LANGS.indexOf(language) + 1) % LANGS.length];
       applyLanguage(next);
       try { localStorage.setItem('dnsswitch-language', next); } catch (e) {}
+      var status = preview ? MOCK.status : callJson('getStatus');
+      if (status) renderStatus(status);
     });
   }
 
@@ -184,8 +363,22 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   var toastTimer = null;
-  function toast(msg) {
+  function toast(msg, protectedValues) {
     var el = $('toast');
+    msg = String(msg);
+    var protectedParts = [];
+    (protectedValues || []).forEach(function (value, index) {
+      if (!value) return;
+      value = String(value);
+      var marker = '\uE000' + index + '\uE001';
+      msg = msg.split(value).join(marker);
+      protectedParts.push([marker, value]);
+    });
+    msg = translateText(msg, language);
+    protectedParts.forEach(function (part) {
+      msg = msg.split(part[0]).join(part[1]);
+    });
+    el.setAttribute('data-no-translate', '');
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
@@ -199,10 +392,20 @@
   }
 
   function fmtUptime(sec) {
-    if (!sec || sec <= 0) return '未运行';
+    if (!sec || sec <= 0) return translateText('未运行', language);
     var h = Math.floor(sec / 3600);
     var m = Math.floor((sec % 3600) / 60);
     var s = sec % 60;
+    if (language === 'en') {
+      if (h > 0) return 'Running for ' + h + ' h ' + m + ' m';
+      if (m > 0) return 'Running for ' + m + ' m ' + s + ' s';
+      return 'Running for ' + s + ' s';
+    }
+    if (language === 'vi') {
+      if (h > 0) return 'Đã chạy ' + h + ' giờ ' + m + ' phút';
+      if (m > 0) return 'Đã chạy ' + m + ' phút ' + s + ' giây';
+      return 'Đã chạy ' + s + ' giây';
+    }
     if (h > 0) return '已运行 ' + h + ' 小时 ' + m + ' 分';
     if (m > 0) return '已运行 ' + m + ' 分 ' + s + ' 秒';
     return '已运行 ' + s + ' 秒';
@@ -480,7 +683,7 @@
           var v = chip.getAttribute(m.attr);
           $(m.target).value = v;
           commitConfig();
-          toast('已填入 ' + v);
+          toast('已填入 ' + v, [v]);
         });
       });
     });
@@ -491,7 +694,7 @@
         $('odoh-target').value = v;
         syncOdohHint();
         commitConfig();
-        toast('已填入 ' + v);
+        toast('已填入 ' + v, [v]);
       });
     });
     /* 自定义预设：存为预设 / 打开管理 */
@@ -540,6 +743,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'chip custom';
+        b.setAttribute('data-no-translate', '');
         b.textContent = p.name;
         b.title = presetSummary(p);
         b.addEventListener('click', function () { applyPreset(p); });
@@ -579,7 +783,7 @@
     syncBodies();
     syncStrategyAvailability();
     commitConfig();
-    toast('已应用预设「' + p.name + '」');
+    toast('已应用预设「' + p.name + '」', [p.name]);
   }
 
   function shortHost(url) {
@@ -629,7 +833,7 @@
     }
     var r = callJson('addPreset', JSON.stringify(p));
     if (!r || r.ok === false) { toast((r && r.message) || '保存失败'); return; }
-    toast(r.message || ('已存为预设「' + p.name + '」'));
+    toast(r.message || ('已存为预设「' + p.name + '」'), [p.name]);
     loadPresets();
   }
 
@@ -658,9 +862,9 @@
       row.className = 'preset-row';
       var main = document.createElement('div');
       main.className = 'pr-main';
-      main.innerHTML = '<div class="pr-name">' + escapeHtml(p.name) +
+      main.innerHTML = '<div class="pr-name"><span data-no-translate>' + escapeHtml(p.name) + '</span>' +
         ' <span class="pr-type">' + (TYPE_LABEL[p.type] || p.type) + '</span></div>' +
-        '<div class="pr-sub">' + escapeHtml(presetSummary(p)) + '</div>';
+        '<div class="pr-sub" data-no-translate>' + escapeHtml(presetSummary(p)) + '</div>';
       row.appendChild(main);
       var use = document.createElement('button');
       use.type = 'button';
@@ -681,7 +885,7 @@
         }
         if (call('deletePreset', p.id) === 'ok') {
           loadPresets();
-          toast('已删除「' + p.name + '」');
+          toast('已删除「' + p.name + '」', [p.name]);
         } else {
           toast('删除失败');
         }
@@ -699,7 +903,7 @@
     if (!r) { toast('导入失败'); return; }
     var msg = r.message || '导入完成';
     if (r.invalid > 0 && r.samples && r.samples.length) msg += '，例如：' + r.samples[0];
-    toast(msg);
+    toast(msg, r.samples && r.samples.length ? [r.samples[0]] : []);
     loadPresets();
   }
 
@@ -808,8 +1012,9 @@
 
     if (running) {
       $('run-status').innerHTML = '服务运行中 · <b>' + escapeHtml(s.strategyLabel || '') + '</b>';
-      $('run-meta').textContent = (s.activeServers && s.activeServers.length)
-        ? ('生效通道：' + s.activeServers.join('  |  '))
+      $('run-meta').innerHTML = (s.activeServers && s.activeServers.length)
+        ? (translateText('生效通道：', language) + '<span data-no-translate>' +
+          escapeHtml(s.activeServers.join('  |  ')) + '</span>')
         : '';
     } else if (err) {
       $('run-status').innerHTML = '<b style="color:var(--danger)">启动失败</b>';
@@ -873,7 +1078,7 @@
       var isSys = e.c === '系统';
       html += '<div class="log-row' + (isSys ? ' sys' : '') + '">' +
         '<span class="time">' + fmtTime(e.t) + '</span>' +
-        '<span class="domain">' + escapeHtml(e.d) + '</span>' +
+        '<span class="domain"' + (isSys ? '' : ' data-no-translate') + '>' + escapeHtml(e.d) + '</span>' +
         '<span class="ch">' + escapeHtml(e.c) + '</span>' +
         '<span class="ms">' + (e.ms || 0) + 'ms</span>' +
         '<span class="ok-dot ' + (e.ok ? 'ok' : 'fail') + '"></span>' +
@@ -916,7 +1121,7 @@
           var latency = (typeof finalMs === 'number' && isFinite(finalMs))
             ? finalMs.toFixed(1) + 'ms'
             : '—';
-          if (r.ok && r.ip) toast(type.toUpperCase() + ' 测试通过：' + r.ip + ' · ' + latency);
+          if (r.ok && r.ip) toast(type.toUpperCase() + ' 测试通过：' + r.ip + ' · ' + latency, [r.ip]);
           else if (r.ok) toast(type.toUpperCase() + ' 可达，但' + (r.error || '无有效应答') + ' · ' + latency);
           else toast(type.toUpperCase() + ' 测试失败：' + (r.error || '未知错误') + ' · ' + latency);
         }, 50);

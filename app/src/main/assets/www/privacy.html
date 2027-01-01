@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="app.css">
 <style>
   .page { max-width: 520px; margin: 0 auto; padding: 16px 16px 48px; }
+  .page-actions { display: flex; justify-content: space-between; align-items: center; }
   .back { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent;
           color: var(--primary); font-size: 14px; padding: 8px 0; cursor: pointer; }
   .doc-title { font-size: 22px; font-weight: 700; margin: 8px 0 2px; }
@@ -16,42 +17,113 @@
 </head>
 <body>
 <div class="page">
-  <button class="back" onclick="history.back()">← 返回</button>
-  <div class="doc-title">隐私政策</div>
-  <div class="doc-date">DNSSwitch · 最后更新：2026 年</div>
-
-  <div class="card prose">
-    <h3>一、我们收集什么</h3>
-    <p><b>什么都不收集。</b>DNSSwitch 是一款完全本地的 DNS 客户端：不设账号系统、不接入任何统计与崩溃分析 SDK、不含任何广告 SDK、不向任何第三方服务器发送你的使用数据。</p>
-
-    <h3>二、DNS 查询去向哪里</h3>
-    <p>你的 DNS 查询只会发送到<b>你自己在应用内配置</b>的服务器：</p>
-    <ul>
-      <li>传统 DNS：你填写的服务器 IP 与端口（UDP/TCP）；</li>
-      <li>DoH：你填写的 HTTPS 地址；</li>
-      <li>DoT：你填写的服务器 IP 与端口（TLS）。</li>
-    </ul>
-    <p>这些配置仅保存在你的设备本地（Android SharedPreferences），不会上传到任何地方。若你使用公共服务（如阿里 DoH、Cloudflare），其数据处理遵循对应服务提供商的隐私政策，与本应用无关。</p>
-
-    <h3>三、应用权限说明</h3>
-    <ul>
-      <li><b>VpnService（VPN 权限）</b>：用于在本机建立虚拟网卡，接管系统的 DNS 查询并按你的配置解析。<b>不会</b>转发你的其他网络流量（仅 DNS 查询进入应用）。</li>
-      <li><b>INTERNET</b>：用于向你配置的 DNS 服务器发起查询。</li>
-      <li><b>前台服务 / 通知</b>：用于在后台持续运行并显示常驻通知，便于你随时了解运行状态。</li>
-    </ul>
-
-    <h3>四、日志</h3>
-    <p>应用内的「日志」页仅显示最近 100 条查询记录（域名、通道、耗时、成败），<b>只存在于内存中</b>：应用停止服务或进程结束后即丢失，可随时手动清空，不会写入磁盘、不会外发。</p>
-
-    <h3>五、儿童与第三方</h3>
-    <p>本应用不面向 13 岁以下儿童提供服务，也不会向任何第三方共享、出售或交换你的数据——因为根本没有数据离开你的设备。</p>
-
-    <h3>六、政策变更</h3>
-    <p>若本政策更新，将在应用新版本中随发布说明公示。由于本应用不收集任何数据，任何变更都不会影响你的隐私现状。</p>
-
-    <h3>七、联系我们</h3>
-    <p>本项目以 MIT-0 协议开源，你可以审阅全部源码以验证以上声明。问题与建议请通过 GitHub Issues 反馈。</p>
+  <div class="page-actions">
+    <button class="back" id="back-button" onclick="history.back()">← 返回</button>
+    <button class="text-btn" id="lang-toggle" type="button">English</button>
   </div>
+  <div class="doc-title" id="doc-title">隐私政策</div>
+  <div class="doc-date" id="doc-date">DNSSwitch · 最后更新：2026 年</div>
+
+  <div class="card prose" id="policy-content"></div>
 </div>
+<script>
+(function () {
+  'use strict';
+  var langs = ['zh', 'en', 'vi'];
+  var text = {
+    zh: {
+      back: '← 返回',
+      title: '隐私政策',
+      date: 'DNSSwitch · 最后更新：2026 年',
+      policy: '<h3>一、我们收集什么</h3>' +
+        '<p><b>什么都不收集。</b>DNSSwitch 是一款完全本地的 DNS 客户端：不设账号系统、不接入任何统计与崩溃分析 SDK、不含任何广告 SDK、不向任何第三方服务器发送你的使用数据。</p>' +
+        '<h3>二、DNS 查询去向哪里</h3>' +
+        '<p>你的 DNS 查询只会发送到<b>你自己在应用内配置</b>的服务器：</p>' +
+        '<ul><li>传统 DNS：你填写的服务器 IP 与端口（UDP/TCP）；</li><li>DoH：你填写的 HTTPS 地址；</li><li>DoT：你填写的服务器 IP 与端口（TLS）。</li></ul>' +
+        '<p>这些配置仅保存在你的设备本地（Android SharedPreferences），不会上传到任何地方。若你使用公共服务（如阿里 DoH、Cloudflare），其数据处理遵循对应服务提供商的隐私政策，与本应用无关。</p>' +
+        '<h3>三、应用权限说明</h3>' +
+        '<ul><li><b>VpnService（VPN 权限）</b>：用于在本机建立虚拟网卡，接管系统的 DNS 查询并按你的配置解析。<b>不会</b>转发你的其他网络流量（仅 DNS 查询进入应用）。</li>' +
+        '<li><b>INTERNET</b>：用于向你配置的 DNS 服务器发起查询。</li>' +
+        '<li><b>前台服务 / 通知</b>：用于在后台持续运行并显示常驻通知，便于你随时了解运行状态。</li></ul>' +
+        '<h3>四、日志</h3>' +
+        '<p>应用内的「日志」页仅显示最近 100 条查询记录（域名、通道、耗时、成败），<b>只存在于内存中</b>：应用停止服务或进程结束后即丢失，可随时手动清空，不会写入磁盘、不会外发。</p>' +
+        '<h3>五、儿童与第三方</h3>' +
+        '<p>本应用不面向 13 岁以下儿童提供服务，也不会向任何第三方共享、出售或交换你的数据——因为根本没有数据离开你的设备。</p>' +
+        '<h3>六、政策变更</h3>' +
+        '<p>若本政策更新，将在应用新版本中随发布说明公示。由于本应用不收集任何数据，任何变更都不会影响你的隐私现状。</p>' +
+        '<h3>七、联系我们</h3>' +
+        '<p>本项目以 MIT-0 协议开源，你可以审阅全部源码以验证以上声明。问题与建议请通过 GitHub Issues 反馈。</p>'
+    },
+    en: {
+      back: '← Back',
+      title: 'Privacy policy',
+      date: 'DNSSwitch · Last updated: 2026',
+      policy: '<h3>1. What we collect</h3>' +
+        '<p><b>Nothing.</b> DNSSwitch is a fully local DNS client. It has no accounts, analytics or crash-reporting SDKs, or advertising SDKs, and does not send your usage data to third-party servers.</p>' +
+        '<h3>2. Where DNS queries go</h3>' +
+        '<p>Your DNS queries are sent only to the servers <b>you configure in the app</b>:</p>' +
+        '<ul><li>Traditional DNS: the server IP and port you enter (UDP/TCP);</li><li>DoH: the HTTPS address you enter;</li><li>DoT: the server IP and port you enter (TLS).</li></ul>' +
+        '<p>These settings are stored only on your device (Android SharedPreferences) and are never uploaded. If you use a public service (such as AliDNS DoH or Cloudflare), its data handling is governed by that provider’s privacy policy and is unrelated to this app.</p>' +
+        '<h3>3. App permissions</h3>' +
+        '<ul><li><b>VpnService (VPN permission)</b>: creates a local virtual network interface to handle system DNS queries and resolve them using your settings. It <b>does not</b> forward your other network traffic; only DNS queries enter the app.</li>' +
+        '<li><b>INTERNET</b>: sends queries to the DNS servers you configure.</li>' +
+        '<li><b>Foreground service / notifications</b>: keeps the app running in the background and displays a persistent notification so you can see its status.</li></ul>' +
+        '<h3>4. Logs</h3>' +
+        '<p>The in-app Logs page shows only the 100 most recent queries (domain, channel, duration, and result). They are <b>kept in memory only</b> and disappear when the service stops or the process ends. You can clear them at any time. They are never written to disk or sent elsewhere.</p>' +
+        '<h3>5. Children and third parties</h3>' +
+        '<p>This app is not intended for children under 13. We do not share, sell, or exchange your data with third parties—no data leaves your device in the first place.</p>' +
+        '<h3>6. Policy changes</h3>' +
+        '<p>Any updates to this policy will be announced in the release notes for a new app version. Since the app collects no data, changes will not affect your current privacy.</p>' +
+        '<h3>7. Contact</h3>' +
+        '<p>This project is open source under the MIT-0 license, and you can review all source code to verify these statements. Send questions or suggestions through GitHub Issues.</p>'
+    },
+    vi: {
+      back: '← Quay lại',
+      title: 'Chính sách quyền riêng tư',
+      date: 'DNSSwitch · Cập nhật lần cuối: 2026',
+      policy: '<h3>1. Chúng tôi thu thập gì</h3>' +
+        '<p><b>Không thu thập gì cả.</b> DNSSwitch là ứng dụng DNS hoạt động hoàn toàn trên thiết bị. Ứng dụng không có tài khoản, SDK phân tích hay báo cáo sự cố, SDK quảng cáo và không gửi dữ liệu sử dụng của bạn đến máy chủ bên thứ ba.</p>' +
+        '<h3>2. Truy vấn DNS được gửi đi đâu</h3>' +
+        '<p>Truy vấn DNS chỉ được gửi đến máy chủ <b>do chính bạn cấu hình trong ứng dụng</b>:</p>' +
+        '<ul><li>DNS truyền thống: IP và cổng máy chủ bạn nhập (UDP/TCP);</li><li>DoH: địa chỉ HTTPS bạn nhập;</li><li>DoT: IP và cổng máy chủ bạn nhập (TLS).</li></ul>' +
+        '<p>Cấu hình chỉ được lưu trên thiết bị của bạn (Android SharedPreferences), không được tải lên nơi nào khác. Nếu dùng dịch vụ công cộng (như AliDNS DoH hoặc Cloudflare), việc xử lý dữ liệu tuân theo chính sách quyền riêng tư của nhà cung cấp đó và không liên quan đến ứng dụng này.</p>' +
+        '<h3>3. Quyền của ứng dụng</h3>' +
+        '<ul><li><b>VpnService (quyền VPN)</b>: tạo giao diện mạng ảo trên thiết bị để tiếp nhận và phân giải truy vấn DNS hệ thống theo cấu hình của bạn. Ứng dụng <b>không</b> chuyển tiếp lưu lượng mạng khác; chỉ truy vấn DNS đi vào ứng dụng.</li>' +
+        '<li><b>INTERNET</b>: gửi truy vấn đến máy chủ DNS bạn đã cấu hình.</li>' +
+        '<li><b>Dịch vụ nền trước / thông báo</b>: duy trì ứng dụng chạy nền và hiển thị thông báo cố định để bạn biết trạng thái hoạt động.</li></ul>' +
+        '<h3>4. Nhật ký</h3>' +
+        '<p>Trang Nhật ký trong ứng dụng chỉ hiển thị 100 truy vấn gần nhất (tên miền, kênh, thời lượng và kết quả). Nhật ký <b>chỉ được lưu trong bộ nhớ</b> và sẽ mất khi dịch vụ dừng hoặc tiến trình kết thúc. Bạn có thể xóa bất cứ lúc nào. Nhật ký không được ghi vào ổ đĩa hay gửi đi nơi khác.</p>' +
+        '<h3>5. Trẻ em và bên thứ ba</h3>' +
+        '<p>Ứng dụng không dành cho trẻ em dưới 13 tuổi. Chúng tôi không chia sẻ, bán hoặc trao đổi dữ liệu của bạn với bên thứ ba — ngay từ đầu không có dữ liệu nào rời khỏi thiết bị.</p>' +
+        '<h3>6. Thay đổi chính sách</h3>' +
+        '<p>Nếu chính sách được cập nhật, nội dung sẽ được thông báo trong ghi chú phát hành của phiên bản mới. Vì ứng dụng không thu thập dữ liệu nên thay đổi sẽ không ảnh hưởng đến quyền riêng tư hiện tại của bạn.</p>' +
+        '<h3>7. Liên hệ</h3>' +
+        '<p>Dự án là mã nguồn mở theo giấy phép MIT-0; bạn có thể xem toàn bộ mã nguồn để xác minh các tuyên bố trên. Vui lòng gửi câu hỏi hoặc góp ý qua GitHub Issues.</p>'
+    }
+  };
+  function applyLanguage(lang) {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.title = (lang === 'zh' ? '隐私政策' : lang === 'en' ? 'Privacy policy' : 'Chính sách quyền riêng tư') + ' - DNSSwitch';
+    document.getElementById('back-button').textContent = text[lang].back;
+    document.getElementById('doc-title').textContent = text[lang].title;
+    document.getElementById('doc-date').textContent = text[lang].date;
+    document.getElementById('policy-content').innerHTML = text[lang].policy;
+    document.getElementById('lang-toggle').textContent =
+      lang === 'zh' ? 'English' : lang === 'en' ? 'Tiếng Việt' : '中文';
+  }
+  var lang = '';
+  try { lang = localStorage.getItem('dnsswitch-language') || ''; } catch (e) {}
+  lang = langs.indexOf(lang) >= 0 ? lang : 'zh';
+  applyLanguage(lang);
+  document.getElementById('lang-toggle').addEventListener('click', function () {
+    lang = langs[(langs.indexOf(lang) + 1) % langs.length];
+    applyLanguage(lang);
+    try { localStorage.setItem('dnsswitch-language', lang); } catch (e) {}
+    if (window.NativeBridge && window.NativeBridge.setLanguage) {
+      window.NativeBridge.setLanguage(lang);
+    }
+  });
+})();
+</script>
 </body>
 </html>

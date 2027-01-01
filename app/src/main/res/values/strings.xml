@@ -4,4 +4,5 @@
     <string name="vpn_notification_title">DNSSwitch 正在运行</string>
     <string name="vpn_notification_text">DNS 查询正通过已配置的通道解析</string>
     <string name="vpn_notification_stop">停止</string>
+    <string name="preset_file_chooser">选择 DNS 列表文件</string>
 </resources>
